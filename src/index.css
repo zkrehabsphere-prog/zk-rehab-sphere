@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   Modern Clinical & Calm Color System (60-30-10 Design Rule)
+   ========================================================================== */
+:root,
+[data-theme="light"],
+.light {
+  /* 60% Neutral Backgrounds */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F0FDFA;
+  --bg-surface: #FFFFFF;
+  --border-subtle: #E2E8F0;
+  --border-accent: #CCFBF1;
+
+  /* 30% Primary Brand Color (Medical Trust & Healing) */
+  --brand-primary: #0F766E;
+  --brand-primary-hover: #115E59;
+  --brand-primary-text: #FFFFFF;
+  --brand-soft: #CCFBF1;
+
+  /* 10% Conversion Accent (High-Visibility CTAs) */
+  --accent-cta: #F97316;
+  --accent-cta-hover: #EA580C;
+  --accent-cta-text: #FFFFFF;
+
+  /* Typography & Contrast */
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-inverse: #FFFFFF;
+
+  /* Grounded Surfaces & Semantic Helpers */
+  --bg-footer: #115E59;
+  --star-rating: #F59E0B;
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --nav-bg-scrolled: rgba(255, 255, 255, 0.96);
+  --overlay-scrim: rgba(15, 23, 42, 0.55);
+  --glass-shadow: 0 10px 30px -10px rgba(15, 118, 110, 0.08), 0 4px 12px -4px rgba(30, 41, 59, 0.05);
+  --glass-shadow-hover: 0 20px 40px -12px rgba(15, 118, 110, 0.16), 0 8px 18px -6px rgba(30, 41, 59, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"],
+.dark {
+  /* 60% Neutral Backgrounds */
+  --bg-primary: #0F172A;
+  --bg-secondary: #1E293B;
+  --bg-surface: #1E293B;
+  --border-subtle: #334155;
+  --border-accent: rgba(45, 212, 191, 0.25);
+
+  /* 30% Primary Brand Color */
+  --brand-primary: #2DD4BF;
+  --brand-primary-hover: #14B8A6;
+  --brand-primary-text: #0F172A;
+  --brand-soft: rgba(45, 212, 191, 0.15);
+
+  /* 10% Conversion Accent */
+  --accent-cta: #FB923C;
+  --accent-cta-hover: #F97316;
+  --accent-cta-text: #0F172A;
+
+  /* Typography & Contrast */
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-inverse: #FFFFFF;
+
+  /* Grounded Surfaces & Semantic Helpers */
+  --bg-footer: #020617;
+  --star-rating: #F59E0B;
+  --nav-bg: rgba(15, 23, 42, 0.85);
+  --nav-bg-scrolled: rgba(15, 23, 42, 0.96);
+  --overlay-scrim: rgba(2, 6, 23, 0.8);
+  --glass-shadow: 0 12px 32px -8px rgba(2, 6, 23, 0.55);
+  --glass-shadow-hover: 0 20px 44px -10px rgba(45, 212, 191, 0.18);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", "Manrope", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Semantic Clinical Token Utilities */
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-surface: var(--bg-surface);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-accent: var(--border-accent);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-primary-text: var(--brand-primary-text);
+  --color-brand-soft: var(--brand-soft);
+
+  --color-accent-cta: var(--accent-cta);
+  --color-accent-cta-hover: var(--accent-cta-hover);
+  --color-accent-cta-text: var(--accent-cta-text);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-inverse: var(--text-inverse);
+
+  --color-bg-footer: var(--bg-footer);
+  --color-star: var(--star-rating);
+
+  /* Legacy aliases mapped to Modern Clinical & Calm palette */
+  --color-primary: var(--brand-primary);
+  --color-primary-light: var(--brand-soft);
+  --color-primary-dark: var(--brand-primary-hover);
+
+  --color-secondary: var(--brand-primary);
+  --color-secondary-light: var(--brand-soft);
+  --color-secondary-dark: var(--brand-primary-hover);
+
+  --color-accent: var(--accent-cta);
+  --color-accent-light: var(--accent-cta);
+  --color-accent-dark: var(--accent-cta-hover);
+
+  --color-dark-bg: var(--bg-primary);
+  --color-dark-card: var(--bg-surface);
+
+  --shadow-glass: var(--glass-shadow);
+  --shadow-glow: 0 0 28px -6px rgba(15, 118, 110, 0.25);
+  --shadow-premium: 0 25px 50px -12px rgba(15, 23, 42, 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 9999px;
+    border: 2px solid var(--bg-secondary);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-primary);
+  }
+}
+
+/* Clinical Surface & Glass Classes */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: var(--brand-primary);
+  box-shadow: var(--glass-shadow-hover);
+  transform: translateY(-4px);
+}
+
+.text-gradient {
+  color: var(--brand-primary);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-cyan {
+  color: var(--brand-primary);
+  background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-hover) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-primary-hover));
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.glow-border:hover::after {
+  opacity: 0.25;
+}
+
+/* Perspective 3D utility */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+/* Pulsing ripple wave effects for floating contact buttons */
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.ripple-wave-cyan, .ripple-wave-emerald {
+  position: relative;
+}
+
+.ripple-wave-cyan::before,
+.ripple-wave-cyan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-cta);
+  z-index: -1;
+  animation: ripple 2.5s infinite cubic-bezier(0.25, 0, 0, 1);
+  pointer-events: none;
+}
+
+.ripple-wave-cyan::after {
+  animation-delay: 1.25s;
+}
+
+.ripple-wave-emerald::before,
+.ripple-wave-emerald::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #16A34A;
+  z-index: -1;
+  animation: ripple 2.5s infinite cubic-bezier(0.25, 0, 0, 1);
+  pointer-events: none;
+}
+
+.ripple-wave-emerald::after {
+  animation-delay: 1.25s;
+}
