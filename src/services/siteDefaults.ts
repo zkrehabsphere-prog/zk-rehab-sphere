@@ -1,17 +1,14 @@
 import { EquipmentSetting, FAQSetting, StatSetting, TrustPillarSetting } from '../types';
 
 export const DEFAULT_HERO_TITLES: string[] = [
-  'Evidence-Based Home Visit Physiotherapy',
-  'Specialized Neurological & Stroke Rehab',
-  'Post-Surgical Joint & Knee Recovery',
-  'Expert Spine & Sciatica Decompression',
+  'Expert Physiotherapy at Your Doorstep',
 ];
 
 export const DEFAULT_STATS: StatSetting[] = [
-  { value: 500, suffix: '+', label: 'Patients Treated', sub: 'Successful Recoveries' },
-  { value: 1000, suffix: '+', label: 'Sessions Completed', sub: 'Home visits completed' },
-  { value: 4.9, suffix: '★', label: 'Google Rating', sub: 'Verified Patient Feedback' },
-  { value: 2, suffix: '+', label: 'Years Experience', sub: 'Clinical Excellence' },
+  { value: 500, suffix: '+', label: 'Home Patients Treated', sub: 'Recovered In Their Homes' },
+  { value: 1000, suffix: '+', label: 'Home Visits Completed', sub: 'Chandigarh • Mohali • Kharar' },
+  { value: 4.9, suffix: '★', label: 'Google Rating', sub: 'Verified Home-Care Reviews' },
+  { value: 60, suffix: ' min', label: 'Doorstep Arrival', sub: 'Rapid Home Deployment' },
 ];
 
 export const DEFAULT_TRUST_PILLARS: TrustPillarSetting[] = [

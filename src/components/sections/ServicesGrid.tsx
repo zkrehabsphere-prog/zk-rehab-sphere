@@ -259,13 +259,13 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking, previ
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="inline-block text-xs font-extrabold uppercase tracking-widest text-brand-primary px-4 py-1.5 rounded-full bg-brand-soft border border-brand-primary/20">
-            Rehabilitation Categories
+            Home-Delivered Physiotherapy
           </span>
           <h2 className="text-3xl sm:text-5xl font-black text-text-primary tracking-tight">
-            Our Specialised <span className="text-brand-primary">Treatment Modalities</span>
+            Specialised Care <span className="text-brand-primary">Delivered At Home</span>
           </h2>
           <p className="text-text-secondary text-sm sm:text-base leading-relaxed font-medium">
-            Select a specialized category below to explore clinical-grade protocols conducted directly in your home.
+            Our certified specialists bring portable hospital-grade modalities directly to your living room — zero clinic commute required.
           </p>
         </div>
 
@@ -376,7 +376,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking, previ
                       onClick={() => onOpenBooking(t.title)}
                       className="flex-1 py-2.5 rounded-xl text-[10px] sm:text-xs font-black uppercase tracking-wider text-accent-cta-text bg-accent-cta hover:bg-accent-cta-hover hover:scale-[1.02] active:scale-95 transition-all shadow-sm cursor-pointer"
                     >
-                      Book Visit
+                      Book Home Visit
                     </button>
                     <button
                       onClick={() => onOpenBooking(t.title)}

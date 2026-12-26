@@ -244,3 +244,10 @@ export interface Offer {
   createdAt: string;
 }
 
+export interface NewsletterSubscriber {
+  id: string;
+  _id?: string;
+  email: string;
+  createdAt: string;
+}
+

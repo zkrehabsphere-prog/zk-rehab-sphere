@@ -17,11 +17,14 @@ export const EmergencyBanner: React.FC = () => {
               <Clock size={22} className="text-text-inverse" />
             </div>
             <div>
+              <span className="inline-block text-[10px] font-black uppercase tracking-widest text-amber-300 mb-0.5">
+                Same-Day Doorstep Arrival • Zero Clinic Visit Required
+              </span>
               <h3 className="text-lg sm:text-xl font-black text-text-inverse tracking-tight">
                 {settings.emergencyHeadline || 'Need Urgent Home Physiotherapy?'}
               </h3>
               <p className="text-xs sm:text-sm text-white/90 font-medium">
-                {settings.emergencySubtitle || 'Immediate response & certified therapist deployment within 60 minutes across Chandigarh Tricity.'}
+                {settings.emergencySubtitle || 'Immediate response & certified therapist deployment to your home within 60 minutes across Chandigarh Tricity.'}
               </p>
             </div>
           </div>

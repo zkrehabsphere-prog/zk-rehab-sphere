@@ -1,6 +1,6 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, UserCheck, FileText, Image as ImageIcon, Settings as SettingsIcon, LogOut, ArrowLeft, Lock, Star, Eye, EyeOff, Gift, Building2, BarChart2, Sun, Moon } from 'lucide-react';
+import { LayoutDashboard, UserCheck, FileText, Image as ImageIcon, Settings as SettingsIcon, LogOut, ArrowLeft, Lock, Star, Eye, EyeOff, Gift, Building2, BarChart2, Sun, Moon, Mail } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { DashboardHome } from './DashboardHome';
@@ -13,6 +13,7 @@ import { ReviewManager } from './ReviewManager';
 import { GalleryManager } from './GalleryManager';
 import { ServiceManager } from './ServiceManager';
 import { OfferManager } from './OfferManager';
+import { NewsletterManager } from './NewsletterManager';
 // @ts-ignore
 import AdminDashboard from '../../pages/dashboard/AdminDashboard';
 
@@ -67,7 +68,7 @@ export const AdminLayout: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'experts' | 'blogs' | 'reviews' | 'media' | 'settings' | 'gallery' | 'services' | 'offers' | 'collaborations' | 'analytics'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'experts' | 'blogs' | 'reviews' | 'media' | 'settings' | 'gallery' | 'services' | 'offers' | 'collaborations' | 'analytics' | 'newsletter'>('dashboard');
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -282,6 +283,7 @@ export const AdminLayout: React.FC = () => {
                 { id: 'gallery', label: 'Patient Gallery', icon: <ImageIcon size={18} /> },
                 { id: 'media', label: 'Media Library', icon: <ImageIcon size={18} /> },
                 { id: 'offers', label: 'Website Offers', icon: <Gift size={18} /> },
+                { id: 'newsletter', label: 'Subscribers', icon: <Mail size={18} /> },
                 { id: 'collaborations', label: 'Collaborations & Camps', icon: <Building2 size={18} /> },
                 { id: 'settings', label: 'Site Settings', icon: <SettingsIcon size={18} /> },
               ].map((tab) => {
@@ -330,6 +332,7 @@ export const AdminLayout: React.FC = () => {
             {activeTab === 'gallery' && <GalleryManager />}
             {activeTab === 'media' && <MediaLibrary />}
             {activeTab === 'offers' && <OfferManager />}
+            {activeTab === 'newsletter' && <NewsletterManager />}
             {activeTab === 'collaborations' && (
               <AdminErrorBoundary>
                 <AdminDashboard initialTab="collaborations" />

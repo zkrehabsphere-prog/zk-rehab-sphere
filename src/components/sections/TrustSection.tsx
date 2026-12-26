@@ -49,13 +49,13 @@ export const TrustSection: React.FC = () => {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-soft border border-brand-primary/20 text-brand-primary text-xs font-extrabold uppercase tracking-widest">
-            Why Choose ZK Rehab Sphere
+            Dedicated Home-Visit Advantage
           </span>
           <h2 className="text-3xl sm:text-5xl font-black text-text-primary tracking-tight">
-            Professional Care. <span className="text-brand-primary">Personal Recovery.</span>
+            Clinical Recovery. <span className="text-brand-primary">Your Living Room.</span>
           </h2>
           <p className="text-text-secondary text-sm sm:text-base leading-relaxed font-medium">
-            Trusted home physiotherapy focused on safe treatment, clinical quality, and your individual recovery goals.
+            Trusted home-visit physiotherapy built around sanitized portable modalities, 1-on-1 attention, and your home's comfort.
           </p>
         </div>
 

@@ -1,5 +1,5 @@
 import { openDB, IDBPDatabase } from 'idb';
-import { Expert, Service, BlogPost, ResourceItem, SiteSettings, MediaItem, AppointmentBooking, ReviewItem, GalleryItem, Offer } from '../types';
+import { Expert, Service, BlogPost, ResourceItem, SiteSettings, MediaItem, AppointmentBooking, ReviewItem, GalleryItem, Offer, NewsletterSubscriber } from '../types';
 import { initialExperts, initialServices, initialBlogPosts, initialResources, initialSiteSettings, initialReviews } from './seedData';
 import { db as firestoreDb, auth } from './firebase';
 import { collection, doc, getDocs, setDoc, deleteDoc, getDoc, query, where } from 'firebase/firestore';
@@ -23,7 +23,7 @@ import shockwaveTherapyImg from '../assets/treatments/shockwave_therapy.png';
 import roboticRehabImg from '../assets/treatments/robotic_rehab.png';
 
 const DB_NAME = 'ZK_Rehab_Sphere_DB';
-const DB_VERSION = 5;
+const DB_VERSION = 6;
 
 export interface ZKDatabase {
   settings: SiteSettings;
@@ -36,6 +36,7 @@ export interface ZKDatabase {
   reviews: ReviewItem[];
   gallery: GalleryItem[];
   offers: Offer[];
+  newsletter: NewsletterSubscriber[];
 }
 
 let dbPromise: Promise<IDBPDatabase> | null = null;
@@ -74,6 +75,17 @@ export const getDB = () => {
         if (!db.objectStoreNames.contains('offers')) {
           db.createObjectStore('offers', { keyPath: 'id' });
         }
+        if (!db.objectStoreNames.contains('newsletter')) {
+          db.createObjectStore('newsletter', { keyPath: 'id' });
+        }
+      },
+      blocked() {
+        dbPromise = null;
+      },
+      blocking(_currentVersion, _blockedVersion, event) {
+        // Close stale connection so a newer tab/HMR version upgrade never hangs
+        (event.target as IDBDatabase | null)?.close();
+        dbPromise = null;
       },
     });
   }
@@ -808,5 +820,87 @@ export const dbService = {
     }
     const db = await getDB();
     await db.delete('offers', id);
+  },
+
+  // Newsletter Subscribers (public create-only in Firestore; admin read/delete)
+  async getSubscribers(): Promise<NewsletterSubscriber[]> {
+    try {
+      if (firestoreDb && isSignedInAdmin()) {
+        const querySnapshot = await getDocs(collection(firestoreDb, 'newsletter'));
+        const list: NewsletterSubscriber[] = [];
+        const db = await getDB();
+        const tx = db.transaction('newsletter', 'readwrite');
+        querySnapshot.forEach((docSnap) => {
+          const raw = docSnap.data() as Partial<NewsletterSubscriber>;
+          const normalized: NewsletterSubscriber = {
+            id: raw.id || raw._id || docSnap.id,
+            _id: raw._id || docSnap.id,
+            email: (raw.email || '').trim().toLowerCase(),
+            createdAt: raw.createdAt || new Date().toISOString(),
+          };
+          if (normalized.email) {
+            list.push(normalized);
+            tx.store.put(normalized);
+          }
+        });
+        await tx.done;
+        return list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      }
+    } catch (e) {
+      console.warn('Firestore fetch subscribers warning:', e);
+    }
+    const db = await getDB();
+    const subs = await db.getAll('newsletter');
+    return subs.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  },
+  async saveSubscriber(email: string): Promise<NewsletterSubscriber> {
+    const cleanEmail = email.trim().toLowerCase();
+    const id = `sub-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const record: NewsletterSubscriber = {
+      id,
+      _id: id,
+      email: cleanEmail,
+      createdAt: new Date().toISOString(),
+    };
+
+    // Guard IndexedDB write so an open legacy tab never blocks subscription UI
+    const localWrite = Promise.race([
+      (async () => {
+        const db = await getDB();
+        await db.put('newsletter', record);
+      })().catch((err) => {
+        console.warn('Local newsletter IndexedDB save skipped:', err);
+      }),
+      new Promise<void>((resolve) => setTimeout(resolve, 1500)),
+    ]);
+
+    const cloudWrite = firestoreDb
+      ? (() => {
+          let timedOut = false;
+          const writePromise = setDoc(doc(firestoreDb, 'newsletter', id), record).catch((err) => {
+            if (!timedOut) throw err;
+            console.warn('Background Firestore newsletter sync deferred:', err);
+          });
+          return Promise.race([
+            writePromise,
+            new Promise<void>((resolve) =>
+              setTimeout(() => {
+                timedOut = true;
+                resolve();
+              }, 2500)
+            ),
+          ]);
+        })()
+      : Promise.resolve();
+
+    await Promise.all([localWrite, cloudWrite]);
+    return record;
+  },
+  async deleteSubscriber(id: string): Promise<void> {
+    if (firestoreDb && isSignedInAdmin()) {
+      await deleteDoc(doc(firestoreDb, 'newsletter', id));
+    }
+    const db = await getDB();
+    await db.delete('newsletter', id);
   }
 };

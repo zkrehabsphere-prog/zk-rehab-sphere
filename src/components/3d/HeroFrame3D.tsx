@@ -180,7 +180,7 @@ export const HeroFrame3D: React.FC = () => {
               </span>
 
               <p className="text-[8px] font-bold text-text-secondary mt-2 tracking-wide whitespace-nowrap">
-                Recover. Rebuild. Rise.
+                Home Visit Physiotherapy
               </p>
             </div>
           </motion.div>
@@ -216,8 +216,9 @@ export const HeroFrame3D: React.FC = () => {
             </svg>
           </div>
           <div>
-            <p className="text-[10px] text-brand-primary uppercase font-black tracking-wider">Home Visits</p>
-            <p className="text-xs font-extrabold text-text-primary">Tricity Area Coverage</p>
+            <p className="text-[10px] text-brand-primary uppercase font-black tracking-wider">Doorstep Visits</p>
+            <p className="text-xs font-extrabold text-text-primary">At Your Home In 60 Min</p>
+            <p className="text-[9px] text-text-secondary font-semibold mt-0.5">Chandigarh • Mohali • Kharar</p>
           </div>
         </motion.div>
 

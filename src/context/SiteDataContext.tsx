@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
-import { Expert, Service, BlogPost, ResourceItem, SiteSettings, MediaItem, AppointmentBooking, ReviewItem, GalleryItem, Offer } from '../types';
+import { Expert, Service, BlogPost, ResourceItem, SiteSettings, MediaItem, AppointmentBooking, ReviewItem, GalleryItem, Offer, NewsletterSubscriber } from '../types';
 import { dbService, initDBSeedData } from '../services/db';
 import { auth } from '../services/firebase';
 
@@ -34,6 +34,9 @@ interface SiteDataContextType {
   offers: Offer[];
   saveOffer: (offer: Offer) => Promise<void>;
   deleteOffer: (id: string) => Promise<void>;
+  subscribers: NewsletterSubscriber[];
+  subscribeNewsletter: (email: string) => Promise<NewsletterSubscriber>;
+  deleteSubscriber: (id: string) => Promise<void>;
   saveReview: (review: ReviewItem) => Promise<void>;
   deleteReview: (id: string) => Promise<void>;
   updateReviewStatus: (id: string, status: ReviewItem['status']) => Promise<void>;
@@ -55,13 +58,14 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
+  const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
   const loadAllData = async () => {
     setLoading(true);
     try {
       await initDBSeedData();
-      const [st, ex, sv, bl, rs, md, ap, rv, gl, ofs] = await Promise.all([
+      const [st, ex, sv, bl, rs, md, ap, rv, gl, ofs, subs] = await Promise.all([
         dbService.getSettings(),
         dbService.getExperts(),
         dbService.getServices(),
@@ -72,6 +76,7 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         dbService.getReviews(),
         dbService.getGallery(),
         dbService.getOffers(),
+        dbService.getSubscribers(),
       ]);
       setSettings(st);
       setExperts(ex);
@@ -82,6 +87,7 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setAppointments(ap);
       setReviews(rv);
       setGallery(gl);
+      setSubscribers(subs);
       
       let finalOffers = ofs;
       if (!ofs || ofs.filter(o => o.isActive).length === 0) {
@@ -272,6 +278,17 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     });
   };
 
+  const handleSubscribeNewsletter = async (email: string): Promise<NewsletterSubscriber> => {
+    const saved = await dbService.saveSubscriber(email);
+    setSubscribers((prev) => [saved, ...prev]);
+    return saved;
+  };
+
+  const handleDeleteSubscriber = async (id: string) => {
+    setSubscribers((prev) => prev.filter((s) => s.id !== id));
+    await dbService.deleteSubscriber(id);
+  };
+
   const getManagedImage = (key: string, defaultUrl: string): string => {
     const override = settings?.imageOverrides?.[key];
     if (override?.url) {
@@ -315,6 +332,9 @@ export const SiteDataProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         deleteGalleryItem: handleDeleteGalleryItem,
         saveOffer: handleSaveOffer,
         deleteOffer: handleDeleteOffer,
+        subscribers,
+        subscribeNewsletter: handleSubscribeNewsletter,
+        deleteSubscriber: handleDeleteSubscriber,
         bookAppointment: handleBookAppointment,
         updateAppointmentStatus: handleUpdateAppointmentStatus,
         saveReview: handleSaveReview,

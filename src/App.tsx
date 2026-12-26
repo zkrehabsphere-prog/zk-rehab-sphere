@@ -14,6 +14,7 @@ import { EmergencyBanner } from './components/sections/EmergencyBanner';
 import { StatsSection } from './components/sections/StatsSection';
 import { ServicesGrid } from './components/sections/ServicesGrid';
 import { TrustSection } from './components/sections/TrustSection';
+import { HomeVisitAdvantage } from './components/sections/HomeVisitAdvantage';
 import { ExpertsSection } from './components/sections/ExpertsSection';
 import { Testimonials } from './components/sections/Testimonials';
 import { RehabJourney } from './components/sections/RehabJourney';
@@ -254,7 +255,10 @@ export function MainContent() {
                       {/* 3. Key Trust Stats */}
                       <StatsSection />
 
-                      {/* 4. Why Choose ZK Rehab Sphere */}
+                      {/* 4. 100% Doorstep Home-Visit Process & Advantages */}
+                      <HomeVisitAdvantage onOpenBooking={() => handleOpenBooking()} />
+
+                      {/* 5. Why Choose ZK Rehab Sphere */}
                       <TrustSection />
 
                       {/* 5. Featured Treatment Modalities Preview */}

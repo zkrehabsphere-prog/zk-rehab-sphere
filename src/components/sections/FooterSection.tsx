@@ -9,18 +9,32 @@ import service3 from '../../assets/service-3.png';
 import service4 from '../../assets/service-4.png';
 
 export const FooterSection: React.FC = () => {
-  const { settings, blogs } = useSiteData();
+  const { settings, blogs, subscribeNewsletter } = useSiteData();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
 
   const phone = settings.phone || '+91 7340820883';
   const clinicName = settings.clinicName || 'ZK Rehab Sphere';
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
-    setEmail('');
+    const trimmed = email.trim();
+    if (!trimmed || subscribing) return;
+
+    setSubscribing(true);
+    setSubscribeError('');
+    try {
+      await subscribeNewsletter(trimmed);
+      setSubscribed(true);
+      setEmail('');
+    } catch (err) {
+      console.error('Newsletter subscription failed:', err);
+      setSubscribeError('Unable to subscribe right now. Please try again.');
+    } finally {
+      setSubscribing(false);
+    }
   };
 
   const latestArticles =
@@ -164,10 +178,14 @@ export const FooterSection: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="w-full py-3 rounded-xl bg-accent-cta hover:bg-accent-cta-hover text-accent-cta-text font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
+                  disabled={subscribing}
+                  className="w-full py-3 rounded-xl bg-accent-cta hover:bg-accent-cta-hover disabled:opacity-60 text-accent-cta-text font-extrabold text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md"
                 >
-                  Subscribe
+                  {subscribing ? 'Subscribing...' : 'Subscribe'}
                 </button>
+                {subscribeError && (
+                  <p className="text-[11px] text-amber-200 font-medium">{subscribeError}</p>
+                )}
               </form>
             ) : (
               <div className="flex items-center gap-2 p-3 rounded-xl bg-white/15 border border-white/25 text-text-inverse text-xs font-bold">

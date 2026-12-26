@@ -112,11 +112,11 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
               <img src={logoImg} alt="ZK Rehab Sphere Logo" className="w-full h-full object-contain" />
             </div>
 
-            <div className="flex flex-col min-w-0">
-              <span className="font-black text-xs sm:text-base tracking-tight text-text-primary group-hover:text-brand-primary transition-colors flex items-center gap-1 whitespace-nowrap truncate">
+            <div className="flex flex-col shrink-0">
+              <span className="font-black text-xs sm:text-base tracking-tight text-text-primary group-hover:text-brand-primary transition-colors flex items-center gap-1 whitespace-nowrap">
                 ZK REHAB <span className="text-brand-primary font-bold">SPHERE</span>
               </span>
-              <span className="text-[9px] sm:text-[10px] text-text-secondary font-bold tracking-wider uppercase hidden md:block">
+              <span className="text-[9px] sm:text-[10px] text-text-secondary font-bold tracking-wider uppercase hidden md:block whitespace-nowrap">
                 Home Visit Physiotherapy
               </span>
             </div>
@@ -134,7 +134,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
                     e.preventDefault();
                     handleNavClick(item.href);
                   }}
-                  className={`relative px-2.5 py-1.5 text-xs font-bold rounded-full whitespace-nowrap transition-all duration-300 ${
+                  className={`relative px-2 2xl:px-2.5 py-1.5 text-xs font-bold rounded-full whitespace-nowrap transition-all duration-300 ${
                     isActive
                       ? 'text-brand-primary-text font-extrabold'
                       : 'text-text-primary hover:text-brand-primary'
@@ -197,11 +197,11 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
             {/* Book Appointment CTA (10% Conversion Accent) */}
             <button
               onClick={onOpenBooking}
-              className="relative inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-4 rounded-xl text-xs font-black text-accent-cta-text bg-accent-cta hover:bg-accent-cta-hover transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
+              className="relative inline-flex items-center gap-1.5 px-2.5 py-2 sm:px-3.5 2xl:px-4 rounded-xl text-xs font-black text-accent-cta-text bg-accent-cta hover:bg-accent-cta-hover transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 shrink-0 cursor-pointer"
             >
               <Calendar size={14} className="stroke-[2.5]" />
-              <span className="hidden md:inline whitespace-nowrap">Book Visit</span>
-              <span className="hidden sm:inline md:hidden">Book</span>
+              <span className="hidden 2xl:inline whitespace-nowrap">Book Home Visit</span>
+              <span className="hidden sm:inline 2xl:hidden whitespace-nowrap">Book Visit</span>
             </button>
 
             {/* Mobile / Tablet Hamburger Toggle */}

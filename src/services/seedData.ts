@@ -30,14 +30,11 @@ export const initialSiteSettings: SiteSettings = {
   email: "zkrehabsphere@gmail.com",
   address: "Chandigarh Tricity Region (Chandigarh | Mohali | Kharar)",
   areasCovered: ["Chandigarh", "Mohali", "Kharar"],
-  heroTitle: "Evidence-Based Home Physiotherapy & Rehabilitation",
+  heroTitle: "Expert Physiotherapy at Your Doorstep",
   heroTitles: [
-    "Evidence-Based Home Visit Physiotherapy",
-    "Specialized Neurological & Stroke Rehab",
-    "Post-Surgical Joint & Knee Recovery",
-    "Expert Spine & Sciatica Decompression"
+    "Expert Physiotherapy at Your Doorstep"
   ],
-  heroSubtitle: "Rebuilding strength, restoring movement, and restoring confidence in the comfort of your home across Chandigarh, Mohali, & Kharar.",
+  heroSubtitle: "Skip clinic travel & waiting rooms. Specialized spine, sciatica decompression & rehab care delivered to your home in Chandigarh, Mohali & Kharar.",
   openingHours: "Mon - Sat: 8:00 AM - 8:00 PM | Sun: By Appointment",
   footerDescription: "Chandigarh Tricity's leading evidence-based home visit physiotherapy network. Recover from pain, stroke, and knee replacement in your living room comfort.",
   emergencyHeadline: "Need Urgent Home Physiotherapy?",
