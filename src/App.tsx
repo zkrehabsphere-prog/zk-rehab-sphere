@@ -20,6 +20,7 @@ import { Testimonials } from './components/sections/Testimonials';
 import { RehabJourney } from './components/sections/RehabJourney';
 import { FAQSection } from './components/sections/FAQSection';
 import { ContactSection } from './components/sections/ContactSection';
+import { SocialCircleSection } from './components/sections/SocialCircleSection';
 import { FooterSection } from './components/sections/FooterSection';
 import { OfferBanner } from './components/ui/OfferBanner';
 import { FounderPage } from './components/sections/FounderPage';
@@ -269,6 +270,9 @@ export function MainContent() {
 
                       {/* 7. Quick Contact & Service Area */}
                       <ContactSection />
+
+                      {/* 8. Social Media Orbital Circle & Community Links */}
+                      <SocialCircleSection />
                     </>
                   )}
                 </main>

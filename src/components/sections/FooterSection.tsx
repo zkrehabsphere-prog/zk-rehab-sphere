@@ -17,6 +17,57 @@ export const FooterSection: React.FC = () => {
 
   const phone = settings.phone || '+91 7340820883';
   const clinicName = settings.clinicName || 'ZK Rehab Sphere';
+  const waNum = (settings.whatsapp || settings.phone || '917340820883').replace(/[^0-9]/g, '');
+
+  const socialLinksList = [
+    {
+      name: 'WhatsApp',
+      url: `https://wa.me/${waNum}`,
+      icon: (
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.625 1.451 5.436 0 9.851-4.414 9.854-9.855.001-2.63-1.024-5.101-2.887-6.968C16.376 1.916 13.91 .893 11.29.893c-5.44 0-9.856 4.415-9.859 9.858-.001 1.502.404 2.97 1.174 4.254L1.625 21.1l6.12-1.605z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Instagram',
+      url: settings.socialLinks?.instagram || 'https://www.instagram.com/zkrehabsphere',
+      icon: (
+        <svg className="w-4 h-4 fill-none stroke-current" strokeWidth="2" viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+        </svg>
+      ),
+    },
+    {
+      name: 'YouTube',
+      url: settings.socialLinks?.youtube || 'https://youtube.com/@zkrehabsphere',
+      icon: (
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.108C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.388.555A3.003 3.003 0 0 0 .5 6.163C0 8.024 0 12 0 12s0 3.976.5 5.837a3.003 3.003 0 0 0 2.11 2.108c1.858.555 9.388.555 9.388.555s7.53 0 9.388-.555a3.003 3.003 0 0 0 2.11-2.108c.5-1.861.5-5.837.5-5.837s0-3.976-.5-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'LinkedIn',
+      url: settings.socialLinks?.linkedin || 'https://www.linkedin.com/company/zk-rehab-sphere/',
+      icon: (
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        </svg>
+      ),
+    },
+    {
+      name: 'Facebook',
+      url: settings.socialLinks?.facebook || 'https://www.facebook.com/share/18UmYRQRDr/',
+      icon: (
+        <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+          <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z" />
+        </svg>
+      ),
+    },
+  ];
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,6 +170,25 @@ export const FooterSection: React.FC = () => {
                 </span>
               </div>
             </div>
+
+            <div className="space-y-2 pt-1">
+              <span className="text-[10px] text-white/75 font-black uppercase tracking-wider block">Follow &amp; Connect</span>
+              <div className="flex flex-wrap items-center gap-2">
+                {socialLinksList.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={social.name}
+                    aria-label={social.name}
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-accent-cta border border-white/20 hover:border-accent-cta text-text-inverse flex items-center justify-center transition-all hover:scale-105 shadow-xs"
+                  >
+                    {social.icon}
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Column 2: Latest Articles Links */}
@@ -144,7 +214,13 @@ export const FooterSection: React.FC = () => {
             <h4 className="text-sm font-bold text-text-inverse mb-6 uppercase tracking-wider">Instagram Feed</h4>
             <div className="grid grid-cols-2 gap-2">
               {instagramFeeds.map((img, idx) => (
-                <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-white/20 group">
+                <a
+                  key={idx}
+                  href={settings.socialLinks?.instagram || 'https://www.instagram.com/zkrehabsphere'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative aspect-square rounded-xl overflow-hidden border border-white/20 group block"
+                >
                   <img
                     src={img}
                     alt={`Instagram upload thumbnail ${idx + 1}`}
@@ -154,7 +230,7 @@ export const FooterSection: React.FC = () => {
                   <div className="absolute inset-0 bg-slate-900/50 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center text-[10px] font-black text-white">
                     @zkrehabsphere
                   </div>
-                </div>
+                </a>
               ))}
             </div>
           </div>
