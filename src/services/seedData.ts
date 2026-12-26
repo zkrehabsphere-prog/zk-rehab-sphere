@@ -419,6 +419,26 @@ export const bodyConditions: BodyPartCondition[] = [
     relatedBlogSlugs: ["post-stroke-rehabilitation-home-guide"]
   },
   {
+    id: "body-elbow",
+    partKey: "elbow",
+    partName: "Elbow & Forearm",
+    commonSymptoms: ["Tennis Elbow (Lateral Epicondylitis)", "Golfer's Elbow", "Post-Fracture Stiffness", "Ulnar Nerve Entrapment"],
+    recommendedTreatments: ["IASTM Myofascial Release", "Eccentric Forearm Strengthening", "Ultrasound Therapy", "Joint Mobilization"],
+    exercises: ["Eccentric Wrist Extensions", "Forearm Pronation & Supination", "Wrist Flexor Stretch", "Grip Ball Squeezes"],
+    relatedExpertIds: ["exp-2", "exp-4"],
+    relatedBlogSlugs: ["post-stroke-rehabilitation-home-guide"]
+  },
+  {
+    id: "body-wrist",
+    partKey: "wrist",
+    partName: "Wrist & Hand",
+    commonSymptoms: ["Carpal Tunnel Syndrome", "De Quervain's Tenosynovitis", "Wrist Sprain Recovery", "Post-Stroke Hand Spasticity"],
+    recommendedTreatments: ["Median Nerve Gliding", "Hand Dexterity & Pinch Training", "Soft Tissue Release", "Splint & Ergonomic Advice"],
+    exercises: ["Tendon Gliding Exercises", "Thumb Opposition Touches", "Gentle Wrist Flexion/Extension", "Finger Extension Band Work"],
+    relatedExpertIds: ["exp-3", "exp-4"],
+    relatedBlogSlugs: ["post-stroke-rehabilitation-home-guide"]
+  },
+  {
     id: "body-back",
     partKey: "back",
     partName: "Lumbar Spine & Lower Back",

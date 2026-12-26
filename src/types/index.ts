@@ -88,7 +88,7 @@ export interface ResourceItem {
 
 export interface BodyPartCondition {
   id: string;
-  partKey: 'neck' | 'shoulder' | 'back' | 'hip' | 'knee' | 'ankle';
+  partKey: 'neck' | 'shoulder' | 'elbow' | 'wrist' | 'back' | 'hip' | 'knee' | 'ankle';
   partName: string;
   commonSymptoms: string[];
   recommendedTreatments: string[];

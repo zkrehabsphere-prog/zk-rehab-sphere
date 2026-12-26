@@ -23,9 +23,16 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
       setIsScrolled(window.scrollY > 40);
 
       const hash = window.location.hash;
-      if (hash) {
-        setActiveSection(hash.replace('#', ''));
-      } else if (window.scrollY < 100) {
+      if (hash && hash !== '#home') {
+        const cleanHash = hash.replace('#', '').split('/')[0];
+        setActiveSection(
+          cleanHash === 'navigator'
+            ? 'conditions'
+            : cleanHash === 'testimonials'
+            ? 'reviews'
+            : cleanHash
+        );
+      } else {
         setActiveSection('home');
       }
     };
@@ -42,11 +49,11 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
 
   const navItems = [
     { label: 'Home', href: '#home' },
-    { label: 'Conditions', href: '#navigator' },
+    { label: 'Conditions', href: '#conditions' },
     { label: 'Services', href: '#services' },
     { label: 'Our Team', href: '#experts' },
     { label: 'Founder', href: '#founder' },
-    { label: 'Reviews', href: '#testimonials' },
+    { label: 'Reviews', href: '#reviews' },
     { label: 'Contact', href: '#contact' },
     { label: 'Blog', href: '#blog' },
     { label: 'Collaborations', href: '#collaborations' },
@@ -59,23 +66,15 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onOpenBooking }) => {
       return;
     }
 
-    if (['#blog', '#founder', '#testimonials', '#admin', '#collaborations', '#assessment'].includes(href)) {
-      setActiveSection(href.replace('#', ''));
-      window.location.hash = href;
+    if (href === '#home') {
+      setActiveSection('home');
+      window.location.hash = '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     setActiveSection(href.replace('#', ''));
-    if (window.location.hash && window.location.hash !== href) {
-      window.location.hash = '';
-    }
-
-    setTimeout(() => {
-      const el = document.querySelector(href);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 50);
+    window.location.hash = href;
   };
 
   const hasActiveOffer = offers && offers.some(o => o.isActive);

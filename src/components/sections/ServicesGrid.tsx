@@ -34,9 +34,10 @@ interface TreatmentCard {
 
 interface ServicesGridProps {
   onOpenBooking: (serviceName?: string) => void;
+  previewOnly?: boolean;
 }
 
-export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => {
+export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking, previewOnly = false }) => {
   const { services, getManagedImage, getAltText } = useSiteData();
   const [selectedFilter, setSelectedFilter] = useState<string>('All');
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
@@ -244,7 +245,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
     ? treatments
     : treatments.filter((t) => t.category === activeFilter);
 
-  const displayedTreatments = showAll ? filteredTreatments : filteredTreatments.slice(0, 6);
+  const displayedTreatments = previewOnly
+    ? filteredTreatments.slice(0, 3)
+    : showAll
+    ? filteredTreatments
+    : filteredTreatments.slice(0, 6);
 
   return (
     <section id="services" className="py-24 relative z-10 overflow-hidden bg-bg-secondary">
@@ -264,22 +269,24 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
           </p>
         </div>
 
-        {/* Filter Badges */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setSelectedFilter(cat)}
-              className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer ${
-                selectedFilter === cat
-                  ? 'bg-brand-primary text-brand-primary-text shadow-md scale-105'
-                  : 'bg-bg-surface border border-border-subtle text-text-secondary hover:border-brand-primary hover:text-brand-primary'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        {/* Filter Badges (hidden in concise Home preview) */}
+        {!previewOnly && (
+          <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedFilter(cat)}
+                className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300 cursor-pointer ${
+                  activeFilter === cat
+                    ? 'bg-brand-primary text-brand-primary-text shadow-md scale-105'
+                    : 'bg-bg-surface border border-border-subtle text-text-secondary hover:border-brand-primary hover:text-brand-primary'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
 
         {/* Treatment Cards Grid */}
         <motion.div
@@ -386,15 +393,30 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ onOpenBooking }) => 
           </AnimatePresence>
         </motion.div>
 
-        {filteredTreatments.length > 6 && (
+        {previewOnly ? (
           <div className="flex justify-center mt-12">
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-bg-surface border border-border-subtle hover:border-brand-primary text-xs font-black uppercase tracking-wider text-brand-primary hover:bg-brand-soft transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+            <a
+              href="#services"
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.hash = '#services';
+              }}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-brand-primary hover:bg-brand-primary-hover text-brand-primary-text text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-md hover:scale-105 active:scale-95"
             >
-              {showAll ? 'Show Less Treatments' : 'Show All Treatments'}
-            </button>
+              Explore All Services &amp; Equipment →
+            </a>
           </div>
+        ) : (
+          filteredTreatments.length > 6 && (
+            <div className="flex justify-center mt-12">
+              <button
+                onClick={() => setShowAll(!showAll)}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-bg-surface border border-border-subtle hover:border-brand-primary text-xs font-black uppercase tracking-wider text-brand-primary hover:bg-brand-soft transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+              >
+                {showAll ? 'Show Less Treatments' : 'Show All Treatments'}
+              </button>
+            </div>
+          )
         )}
 
       </div>

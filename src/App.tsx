@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { ChevronLeft } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { CursorProvider } from './context/CursorContext';
 import { SiteDataProvider, useSiteData } from './context/SiteDataContext';
@@ -27,7 +28,6 @@ const BodyNavigator = lazy(() => import('./components/sections/BodyNavigator').t
 const HomeGallery = lazy(() => import('./components/sections/HomeGallery').then(m => ({ default: m.HomeGallery })));
 const EquipmentSection = lazy(() => import('./components/sections/EquipmentSection').then(m => ({ default: m.EquipmentSection })));
 const ResourceBookshelf = lazy(() => import('./components/sections/ResourceBookshelf').then(m => ({ default: m.ResourceBookshelf })));
-const BlogSection = lazy(() => import('./components/sections/BlogSection').then(m => ({ default: m.BlogSection })));
 const GoogleMapSection = lazy(() => import('./components/sections/GoogleMapSection').then(m => ({ default: m.GoogleMapSection })));
 const AIChatAssistant = lazy(() => import('./components/ui/AIChatAssistant').then(m => ({ default: m.AIChatAssistant })));
 const BookingModal = lazy(() => import('./components/modals/BookingModal').then(m => ({ default: m.BookingModal })));
@@ -141,12 +141,32 @@ export function MainContent() {
 
   const isBlogDetail = currentHash.startsWith('#blog/') && currentHash.length > 6;
   const isBlogList = currentHash === '#blog';
-  const isReviewsPage = currentHash === '#reviews';
+  const isReviewsPage = currentHash === '#reviews' || currentHash === '#testimonials';
+  const isConditionsPage = currentHash === '#conditions' || currentHash === '#navigator';
+  const isServicesPage = currentHash === '#services';
+  const isExpertsPage = currentHash === '#experts';
+  const isContactPage = currentHash === '#contact';
   const isAdminPage = currentHash === '#admin';
   const isFounderPage = currentHash === '#founder';
   const isCollaborationsPage = currentHash === '#collaborations';
   const isAssessmentPage = currentHash.startsWith('#assessment');
   const hasActiveOffer = offers && offers.some(o => o.isActive);
+
+  const renderBackBar = () => (
+    <div className="bg-bg-primary pt-28 pb-2">
+      <div className="container mx-auto px-4">
+        <button
+          onClick={() => {
+            window.location.hash = '';
+          }}
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-text-secondary hover:text-brand-primary transition-colors cursor-pointer group"
+        >
+          <ChevronLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
+          <span>Back to Home</span>
+        </button>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -176,11 +196,14 @@ export function MainContent() {
                       }}
                     />
                   ) : isBlogList ? (
-                    <BlogListPage
-                      onSelectBlog={(slug) => {
-                        window.location.hash = `#blog/${slug}`;
-                      }}
-                    />
+                    <>
+                      <BlogListPage
+                        onSelectBlog={(slug) => {
+                          window.location.hash = `#blog/${slug}`;
+                        }}
+                      />
+                      <ResourceBookshelf />
+                    </>
                   ) : isReviewsPage ? (
                     <ReviewsPage
                       onOpenSubmitReview={() => setIsSubmitReviewOpen(true)}
@@ -190,6 +213,32 @@ export function MainContent() {
                       onBack={() => { window.location.hash = ''; }}
                       onOpenBooking={() => handleOpenBooking()}
                     />
+                  ) : isConditionsPage ? (
+                    <>
+                      {renderBackBar()}
+                      <BodyNavigator onOpenBooking={(s) => handleOpenBooking(s)} />
+                      <RehabJourney />
+                    </>
+                  ) : isServicesPage ? (
+                    <>
+                      {renderBackBar()}
+                      <ServicesGrid onOpenBooking={(s) => handleOpenBooking(s)} />
+                      <EquipmentSection />
+                      <RehabJourney />
+                    </>
+                  ) : isExpertsPage ? (
+                    <>
+                      {renderBackBar()}
+                      <ExpertsSection onOpenBooking={(d) => handleOpenBooking(d)} />
+                      <HomeGallery />
+                    </>
+                  ) : isContactPage ? (
+                    <>
+                      {renderBackBar()}
+                      <ContactSection />
+                      <GoogleMapSection />
+                      <FAQSection />
+                    </>
                   ) : isCollaborationsPage ? (
                     <Collaborations />
                   ) : isAssessmentPage ? (
@@ -198,60 +247,23 @@ export function MainContent() {
                     <>
                       {/* 1. Hero Section */}
                       <HeroSection onOpenBooking={() => handleOpenBooking()} />
-                      
-                      {/* Emergency Banner */}
+
+                      {/* 2. Urgent Care / Emergency Banner */}
                       <EmergencyBanner />
 
-                      {/* 2. Trust Numbers */}
+                      {/* 3. Key Trust Stats */}
                       <StatsSection />
 
-                      {/* Services Section */}
-                      <ServicesGrid onOpenBooking={(s) => handleOpenBooking(s)} />
-
-                      {/* 3. Conditions (Body Navigator) */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Assessment Tool...</div>}>
-                        <BodyNavigator onOpenBooking={(s) => handleOpenBooking(s)} />
-                      </Suspense>
-
-                      {/* 4. Why Choose ZK */}
+                      {/* 4. Why Choose ZK Rehab Sphere */}
                       <TrustSection />
 
-                      {/* 5. Real Photos */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Gallery...</div>}>
-                        <HomeGallery />
-                      </Suspense>
+                      {/* 5. Featured Treatment Modalities Preview */}
+                      <ServicesGrid previewOnly onOpenBooking={(s) => handleOpenBooking(s)} />
 
-                      {/* 6. Reviews */}
+                      {/* 6. Patient Testimonials Preview */}
                       <Testimonials />
 
-                      {/* 7. Doctors */}
-                      <ExpertsSection onOpenBooking={(d) => handleOpenBooking(d)} />
-
-                      {/* 8. Process (Rehab Journey) */}
-                      <RehabJourney />
-
-                      {/* 9. Equipment */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Equipment...</div>}>
-                        <EquipmentSection />
-                      </Suspense>
-
-                      {/* Educational Books Section */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Library...</div>}>
-                        <ResourceBookshelf />
-                      </Suspense>
-
-                      {/* Clinical Blog Articles Section */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Articles...</div>}>
-                        <BlogSection />
-                      </Suspense>
-
-                      {/* 10. FAQ */}
-                      <FAQSection />
-
-                      {/* 11. Contact & Google Map */}
-                      <Suspense fallback={<div className="py-12 text-center text-brand-primary font-semibold">Loading Map...</div>}>
-                        <GoogleMapSection />
-                      </Suspense>
+                      {/* 7. Quick Contact & Service Area */}
                       <ContactSection />
                     </>
                   )}
