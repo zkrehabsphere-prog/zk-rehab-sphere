@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Heart, Phone, Star, Award } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
+import { InstallAppButton } from '../ui/InstallAppButton';
 import logoImg from '../../assets/logo.png';
 
 import service1 from '../../assets/service-1.png';
@@ -277,6 +278,7 @@ export const FooterSection: React.FC = () => {
         <div className="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/80 font-medium">
           <p>&copy; {new Date().getFullYear()} {clinicName}. All rights reserved.</p>
           <div className="flex items-center gap-4">
+            <InstallAppButton />
             <a href="#admin" onClick={(e) => { e.preventDefault(); window.location.hash = '#admin'; }} className="hover:text-text-inverse transition-colors">
               Admin Portal
             </a>
