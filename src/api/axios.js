@@ -283,7 +283,7 @@ export const authAPI = {
     if (!firebaseUser) return mockResponse({ user: null });
     const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
     if (!userDoc.exists()) {
-      const isSuperAdmin = firebaseUser.email === 'zkrehabsphere@gmail.com';
+      const isSuperAdmin = firebaseUser.email?.toLowerCase() === 'zkrehabsphere@gmail.com';
       const newUser = {
         _id: firebaseUser.uid,
         firebaseUid: firebaseUser.uid,
@@ -341,7 +341,7 @@ export const authAPI = {
     const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
     let user;
     if (!userDoc.exists()) {
-      const isSuperAdmin = firebaseUser.email === 'zkrehabsphere@gmail.com';
+      const isSuperAdmin = firebaseUser.email?.toLowerCase() === 'zkrehabsphere@gmail.com';
       user = {
         _id: firebaseUser.uid,
         firebaseUid: firebaseUser.uid,

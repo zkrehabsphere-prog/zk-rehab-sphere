@@ -56,7 +56,7 @@ class AdminErrorBoundary extends React.Component<{ children: React.ReactNode }, 
 }
 
 export const AdminLayout: React.FC = () => {
-  const { user, isAdmin, login, logout, isLoginPending } = useAuth();
+  const { user, isAdmin, login, logout, isLoginPending, authError, clearAuthError } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const [rememberMe, setRememberMe] = useState(() => {
     localStorage.removeItem('zk_admin_saved_password');
@@ -67,16 +67,13 @@ export const AdminLayout: React.FC = () => {
   });
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [loginError, setLoginError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<'dashboard' | 'experts' | 'blogs' | 'reviews' | 'media' | 'settings' | 'gallery' | 'services' | 'offers' | 'collaborations' | 'analytics' | 'newsletter'>('dashboard');
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoginError(null);
+    clearAuthError();
     const success = await login(username, password);
-    if (!success) {
-      setLoginError('Invalid credentials. Please check your email and password.');
-    } else {
+    if (success) {
       localStorage.removeItem('zk_admin_saved_password');
       if (rememberMe) {
         localStorage.setItem('zk_admin_remember_me', 'true');
@@ -89,11 +86,8 @@ export const AdminLayout: React.FC = () => {
   };
 
   const handleGoogleLogin = async () => {
-    setLoginError(null);
-    const success = await login();
-    if (!success) {
-      setLoginError('Google sign-in was cancelled or failed. Verify Google Auth is enabled in Firebase.');
-    }
+    clearAuthError();
+    await login();
   };
 
   if (!isAdmin) {
@@ -175,9 +169,9 @@ export const AdminLayout: React.FC = () => {
               </div>
             )}
 
-            {loginError && (
-              <p className="text-xs text-red-600 dark:text-red-400 font-semibold text-center">
-                {loginError}
+            {authError && (
+              <p className="text-xs text-red-600 dark:text-red-400 font-semibold text-center break-words">
+                {authError}
               </p>
             )}
 

@@ -31,7 +31,46 @@ interface AuthContextType {
   updateProfile: (data: any) => Promise<User>;
   getDashboardPath: () => string;
   isLoginPending: boolean;
+  authError: string | null;
+  clearAuthError: () => void;
 }
+
+const formatAuthError = (err: unknown, mode: 'google' | 'email'): string => {
+  const code = (err as { code?: string })?.code || '';
+  const message = (err as { message?: string })?.message || '';
+  const hostname = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+
+  switch (code) {
+    case 'auth/unauthorized-domain':
+      return `Domain "${hostname}" is not authorized in Firebase. Add it in Firebase Console → Authentication → Settings → Authorized domains. (${code})`;
+    case 'auth/operation-not-allowed':
+      return `${mode === 'google' ? 'Google' : 'Email/Password'} sign-in is disabled in Firebase. Enable it in Firebase Console → Authentication → Sign-in method. (${code})`;
+    case 'auth/popup-blocked':
+      return `Sign-in popup was blocked by your browser. Allow popups for this site and try again. (${code})`;
+    case 'auth/popup-closed-by-user':
+      return `Google sign-in popup was closed before finishing. (${code})`;
+    case 'auth/cancelled-popup-request':
+      return `Another sign-in popup was opened. Close extra popups and try again. (${code})`;
+    case 'auth/network-request-failed':
+      return `Network error while connecting to Firebase. Check your internet connection and try again. (${code})`;
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+    case 'auth/invalid-email':
+      return `Invalid email or password. (${code})`;
+    case 'permission-denied':
+      return `Authenticated, but Firestore denied access to the user profile. Check Firestore security rules for the "users" collection. (${code})`;
+    default: {
+      if (code || message) {
+        const detail = code && message && !message.includes(code) ? `${code}: ${message}` : code || message;
+        return `${mode === 'google' ? 'Google sign-in failed' : 'Sign-in failed'}: ${detail}`;
+      }
+      return mode === 'google'
+        ? 'Google sign-in was cancelled or failed. Verify Google Auth is enabled in Firebase.'
+        : 'Invalid credentials. Please check your email and password.';
+    }
+  }
+};
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
@@ -40,6 +79,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoginPending, setIsLoginPending] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const clearAuthError = () => setAuthError(null);
 
   const userRef = useRef(user);
   useEffect(() => {
@@ -80,6 +122,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email?: string, password?: string): Promise<boolean> => {
     if (isLoginPending) return false;
     setIsLoginPending(true);
+    setAuthError(null);
 
     // Support email/password admin flow via Firebase Auth
     if (email && password) {
@@ -97,6 +140,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return true;
       } catch (err) {
         console.warn('Firebase Email/Password authentication failed:', err);
+        setAuthError(formatAuthError(err, 'email'));
       }
       setIsLoginPending(false);
       return false;
@@ -121,6 +165,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return true;
     } catch (err) {
       console.error('Google login failed:', err);
+      setAuthError(formatAuthError(err, 'google'));
       setIsLoginPending(false);
       return false;
     }
@@ -172,6 +217,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateProfile,
         getDashboardPath,
         isLoginPending,
+        authError,
+        clearAuthError,
       }}
     >
       {children}
